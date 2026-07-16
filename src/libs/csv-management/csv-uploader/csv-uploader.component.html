@@ -1,0 +1,32 @@
+<div
+  class="dragin-container column"
+  [ngClass]="{ hovering: fileHovering() }"
+  (dragover)="updateDragStyle($event, true)"
+  (dragenter)="updateDragStyle($event, true)"
+  (dragleave)="updateDragStyle($event, false)"
+  (drop)="onFileDrop($event)"
+>
+  <img class="dragin-icon" src="assets/gold-mouse-cursor.svg" alt="illustration of an active cursor" />
+  <p class="helper-text">Drag & Drop to Upload CSV File</p>
+  <strong class="helper-text">or</strong>
+  <button (click)="csvInput.click()" class="primary upload-btn">Browse CSV Files</button>
+  <small>Max file size is {{ fileSizeLimitMb() }} MB</small>
+</div>
+@if (filesUploaded().length > 0) {
+  <div class="row upload-results slide-up">
+    <div class="upload-result-list column">
+      @for (file of filesUploaded(); track $index) {
+        <p class="uploaded-file">
+          <span class="icon" [ngClass]="{ valid: file.valid }">
+            {{ file.valid ? '&#10004;' : '&#10008;' }}
+          </span>
+          {{ file.filename }} -
+          <span class="uploaded-message" [ngClass]="{ valid: file.valid }">{{ file.message }}</span>
+        </p>
+      }
+    </div>
+    <button class="warning fade-in" (click)="resetFileResults()">Clear Files</button>
+  </div>
+}
+
+<input id="csv-input-hidden" type="file" accept="text/csv" multiple (change)="onFileSelected($event)" #csvInput />

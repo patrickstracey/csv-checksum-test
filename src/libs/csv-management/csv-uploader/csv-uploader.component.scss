@@ -1,0 +1,73 @@
+.dragin-container {
+  height: 200px;
+  background-color: var(--color-primary-100);
+  border-radius: 4px;
+  border: 2px dashed var(--color-primary-500);
+  align-items: center;
+  justify-content: center;
+
+  .dragin-icon {
+    height: 2rem;
+    width: 2rem;
+    object-fit: contain;
+    margin-bottom: 8px;
+  }
+
+  .helper-text {
+    font-weight: 600;
+    margin: 4px;
+  }
+
+  &.hovering {
+    background-color: var(--color-primary-200);
+    border-color: var(--color-primary-900);
+    transition: background-color 150ms ease
+  }
+}
+
+.upload-btn {
+  margin: 8px 0;
+}
+
+.upload-results {
+  align-items: flex-start;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 16px 8px;
+  border-radius: 4px;
+  background-color: var(--color-primary-100);
+  box-shadow: rgba(50, 50, 93, 0.25) 0 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+}
+
+.upload-result-list {
+
+  flex-grow: 1;
+}
+
+.uploaded-file {
+  margin: 4px;
+  font-size: 1rem;
+
+  .icon {
+    font-size: 1.25rem;
+    color: var(--color-warning-400);
+
+    &.valid {
+      color: var(--color-success-600);
+    }
+  }
+
+  .uploaded-message {
+    font-style: italic;
+    color: var(--color-warning-400);
+    font-size: .875rem;
+
+    &.valid {
+      color: var(--color-success-600);
+    }
+  }
+}
+
+#csv-input-hidden {
+  display: none;
+}

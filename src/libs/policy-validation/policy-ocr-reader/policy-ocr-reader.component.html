@@ -1,0 +1,36 @@
+<app-csv-uploader [fileSizeLimitMb]="2" (csvResultProcess)="consolidateCsvRows($event)" #csvUploader></app-csv-uploader>
+
+<app-policy-table [processedPolicies]="processedPolicies()"></app-policy-table>
+
+@if (processedPolicies().length > 0) {
+  <app-ui-action-bar class="fade-in">
+    <p class="toolbar-message row">
+      @switch (submissionStatus()) {
+        @case (statusEnum.INFLIGHT) {
+          <div class="loading-message fade-in row">
+            <app-ui-loading-spinner></app-ui-loading-spinner>
+            <p class="toolbar-message">Submitting policy numbers</p>
+          </div>
+        }
+        @default {
+          <p class="toolbar-message fade-in">{{ toolbarMessage() }}</p>
+        }
+      }
+    </p>
+
+    @switch (submissionStatus()) {
+      @case (statusEnum.SUCCESS) {
+        <button class="secondary" (click)="resetPolicyReader()">Start Over</button>
+      }
+      @case (statusEnum.PENDING) {
+        <button class="secondary" (click)="submitPolicyValidation()">Submit Numbers</button>
+      }
+      @case (statusEnum.ERROR) {
+        <button class="warning" (click)="submitPolicyValidation()">Attempt to Resubmit</button>
+      }
+      @default {
+        <ng-container></ng-container>
+      }
+    }
+  </app-ui-action-bar>
+}

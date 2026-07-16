@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-ui-action-bar',
+  imports: [],
+  templateUrl: './action-bar.component.html',
+  styleUrl: './action-bar.component.scss',
+})
+export class ActionBarComponent {}

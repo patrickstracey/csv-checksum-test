@@ -1,0 +1,28 @@
+<table class="table-wrapper fade-in">
+  <thead>
+    <tr>
+      <th class="text-left">#</th>
+      <th class="text-left">Policy Number</th>
+      <th class="text-right">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (policy of processedPolicies(); track policy.policyNumber; let i = $index) {
+      <tr class="policy-row" [ngClass]="{ 'valid-policy': policy.isValid }">
+        <td class="text-left index-column">{{ i + 1 }}</td>
+        <td class="text-left">{{ policy.policyNumber }}</td>
+        <td class="text-right">
+          @if (policy.isValid) {
+            <span class="icon valid">&#10004;</span> Valid
+          } @else {
+            <span class="icon error">&#10008;</span> Error
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="3">No policy numbers provided. Upload a valid CSV file to get started.</td>
+      </tr>
+    }
+  </tbody>
+</table>

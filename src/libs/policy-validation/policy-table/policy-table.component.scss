@@ -1,0 +1,30 @@
+.table-wrapper {
+  margin: 16px 0;
+}
+
+.index-column {
+  width: 48px;
+  padding-left:4px;
+  white-space: nowrap;
+  border-left: 6px solid var(--color-warning-400);
+}
+
+.valid-policy {
+  font-weight: 600;
+
+  .index-column {
+    border-color: var(--color-success-600);
+  }
+}
+
+.icon {
+  font-size: 1.25rem;
+
+  &.error {
+    color: var(--color-warning-400);
+  }
+
+  &.valid {
+    color: var(--color-success-600);
+  }
+}

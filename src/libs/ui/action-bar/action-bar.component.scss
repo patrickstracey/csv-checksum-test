@@ -1,0 +1,13 @@
+.action-bar {
+  position: fixed;
+  width: calc(100% - 36px);
+  bottom: 8px;
+  left: 8px;
+  z-index: 99;
+  background-color: var(--color-neutral-200);
+  box-shadow: rgba(0, 0, 0, 0.35) 0 5px 15px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 4px;
+  padding: 8px;
+  min-height: 42px;
+}
